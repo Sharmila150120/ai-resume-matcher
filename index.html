@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Resume Matcher</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-950 text-white min-h-screen p-10">
+    <div class="max-w-4xl mx-auto">
+        <h1 class="text-4xl font-bold text-blue-500 mb-2">AI Resume Matcher 🤖</h1>
+        <p class="text-gray-400 mb-8">Compare your resume against any Job Description using NLP.</p>
+
+        <form method="POST" class="space-y-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <label class="block text-sm font-medium mb-2">Paste Resume Text</label>
+                    <textarea name="resume" rows="10" class="w-full bg-gray-900 border border-gray-800 rounded-xl p-4 focus:border-blue-500 outline-none" placeholder="Paste your resume content here..." required></textarea>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium mb-2">Paste Job Description</label>
+                    <textarea name="job_desc" rows="10" class="w-full bg-gray-900 border border-gray-800 rounded-xl p-4 focus:border-blue-500 outline-none" placeholder="Paste the job posting here..." required></textarea>
+                </div>
+            </div>
+            <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 py-4 rounded-xl font-bold text-xl transition shadow-lg shadow-blue-900/20">Analyze Match Score ⚡</button>
+        </form>
+
+        {%if score !=None %}
+        <div class="mt-10 p-8 bg-gray-900 rounded-2xl border border-blue-500/30 text-center">
+            <h2 class="text-2xl font-semibold mb-2">Analysis Complete!</h2>
+            <div class="text-6xl font-black text-blue-400 mb-4">{{ score }}%</div>
+            <p class="text-gray-400">Match score based on keyword density and vector similarity.</p>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
